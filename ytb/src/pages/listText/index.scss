@@ -1,0 +1,70 @@
+/* ===== Theme Variables ===== */
+:root[data-theme="light"] {
+  --list-bg-primary: #f3f4f6;
+  --list-text-primary: #1f2937;
+  --list-text-secondary: #6b7280;
+  --list-text-tertiary: #9ca3af;
+}
+
+:root[data-theme="dark"] {
+  --list-bg-primary: #1A1A1A;
+  --list-text-primary: #f1f5f9;
+  --list-text-secondary: #cbd5e1;
+  --list-text-tertiary: #94a3b8;
+}
+
+/* ===== Background ===== */
+.min-h-screen.bg-gray-100 {
+  background: var(--list-bg-primary) !important;
+}
+
+/* ===== Text Colors ===== */
+.text-gray-800 {
+  color: var(--list-text-primary) !important;
+}
+
+.text-gray-600 {
+  color: var(--list-text-secondary) !important;
+}
+
+.text-slate-500 {
+  color: var(--list-text-tertiary) !important;
+}
+
+.text-gray-700 {
+  color: var(--list-text-primary) !important;
+}
+
+.text-slate-400 {
+  color: var(--list-text-secondary) !important;
+}
+:root[data-theme="dark"] {
+  .delete-btn {
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+  
+  &:hover {
+    transform: scale(1.3);
+    color: #ffffff!important; // Màu đỏ sáng hơn
+  }
+  
+  &:active {
+    transform: scale(1.1);
+  }
+}
+}
+:root[data-theme="light"] {
+  .delete-btn {
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+  
+  &:hover {
+    transform: scale(1.3);
+    color: #000000!important; // Màu đỏ sáng hơn
+  }
+  
+  &:active {
+    transform: scale(1.1);
+  }
+}
+}

@@ -1,0 +1,562 @@
+// @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+// $font-family: "Inter", sans-serif;
+// $color-one: #E15A46;
+// $color-two: rgba(255, 255, 255, 0.56);
+// $color-bg1: #232323;
+// $color-bghover: rgba(255, 255, 255, 0.1);
+
+// .container {
+//     &__center {
+//         min-height: 100vh;
+//         display: flex;
+//         flex-direction: column;
+//         //justify-content: center;
+//         align-items: center;
+//     }
+// }
+// .upload {
+//     &__preview {
+//         border: 1px solid #ffff;
+//         width: 100%;
+//         height: 100%;
+//     }
+//     &__textarea {
+//         min-height: 188px;
+//         max-height: 400px; // Giảm chiều cao tối đa để scroll xuất hiện sớm hơn
+//         width: 100%;
+//         padding: 8px;
+//         resize: none;
+//         border-width: 0;
+//         outline: none;
+//         background-color: transparent;
+//         font-size: 16px;
+//         line-height: 22px;
+//         caret-color: #e15a46;
+//         color: #fff;
+//         overflow-y: auto; // Thay đổi từ hidden thành auto để hiện scroll khi cần
+//         background-color: #232323;
+//         box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+//         border-color: transparent;
+//         position: relative;
+//         display: flex;
+//         -webkit-flex-direction: column;
+//         -ms-flex-direction: column;
+//         flex-direction: column;
+//         justify-content: space-between;
+//         padding: 8px;
+//         border: 1px solid var(--border--line);
+//         border-radius: 8px;
+//         // Custom scrollbar styles
+//         &::-webkit-scrollbar {
+//             width: 6px;
+//         }
+        
+//         &::-webkit-scrollbar-track {
+//             background: rgba(255, 255, 255, 0.1);
+//             border-radius: 3px;
+//         }
+        
+//         &::-webkit-scrollbar-thumb {
+//             background: rgba(225, 90, 70, 0.6);
+//             border-radius: 3px;
+            
+//             &:hover {
+//                 background: rgba(225, 90, 70, 0.8);
+//             }
+//         }
+        
+//         // Firefox scrollbar
+//         scrollbar-width: thin;
+//         scrollbar-color: rgba(225, 90, 70, 0.6) rgba(255, 255, 255, 0.1);
+//     }
+//     &__create {
+//         display: flex;
+//         justify-content: center;
+//     }
+// }
+// //Button
+// button {
+//             font-size: 13px;
+//             line-height: 16px;
+//             padding: 8px 16px;
+//             color: #fff;
+//             background: $color-one;
+//             display: flex;
+//             border: none;
+//             cursor: pointer;
+//             border-radius: 4px;
+//             transition: all 0.2s ease;
+//             white-space: nowrap;
+
+//             &:disabled {
+//                 background: rgba(225, 90, 70, 0.5);
+//                 cursor: not-allowed;
+//             }
+
+//             &:hover:not(:disabled) {
+//                 background: darken($color-one, 10%);
+//             }
+//         }
+// // End Button
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+$font-family: "Inter", sans-serif;
+$color-primary: #E15A46;
+
+// Light theme - Clean & Minimal
+:root[data-theme="light"] {
+  --upload-bg-primary: #ffffff;
+  --upload-bg-secondary: #fafafa;
+  --upload-bg-card: #ffffff;
+  --upload-text-primary: #1a1a1a;
+  --upload-text-secondary: #666666;
+  --upload-text-tertiary: #999999;
+  --upload-border: #e5e7eb;
+  --upload-border-hover: #d1d5db;
+  --upload-input-bg: #ffffff;
+  --upload-shadow: rgba(0, 0, 0, 0.08);
+  --upload-shadow-hover: rgba(0, 0, 0, 0.12);
+  --upload-overlay: rgba(0, 0, 0, 0.03);
+  --upload-scrollbar-track: rgba(0, 0, 0, 0.05);
+  --upload-scrollbar-thumb: rgba(0, 0, 0, 0.2);
+}
+
+// Dark theme - Modern & Sleek
+:root[data-theme="dark"] {
+  --upload-bg-primary: #121212;
+  --upload-bg-secondary: #1e1e1e;
+  --upload-bg-card: #2a2a2a;
+  --upload-text-primary: #e8e8e8;
+  --upload-text-secondary: #b0b0b0;
+  --upload-text-tertiary: #808080;
+  --upload-border: #3a3a3a;
+  --upload-border-hover: #4a4a4a;
+  --upload-input-bg: #2a2a2a;
+  --upload-shadow: rgba(0, 0, 0, 0.3);
+  --upload-shadow-hover: rgba(0, 0, 0, 0.5);
+  --upload-overlay: rgba(255, 255, 255, 0.03);
+  --upload-scrollbar-track: rgba(255, 255, 255, 0.05);
+  --upload-scrollbar-thumb: rgba(255, 255, 255, 0.15);
+}
+
+// Global page styles
+.min-h-screen {
+  background: var(--upload-bg-primary) !important;
+  color: var(--upload-text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+// Container
+.container {
+  &__center {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--upload-bg-primary);
+    transition: background 0.3s ease;
+  }
+}
+
+// Upload styles
+.upload {
+  &__preview {
+    border: 2px solid var(--upload-border);
+    width: 100%;
+    height: 100%;
+    background: var(--upload-card-bg);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    
+    &:hover {
+      border-color: var(--upload-border-hover);
+    }
+  }
+
+  &__textarea {
+    min-height: 188px;
+    max-height: 400px;
+    width: 100%;
+    padding: 16px;
+    resize: none;
+    border: 2px solid var(--upload-border);
+    outline: none;
+    background: var(--upload-input-bg);
+    font-size: 15px;
+    line-height: 1.6;
+    font-family: $font-family;
+    caret-color: $color-primary;
+    color: var(--upload-text-primary);
+    overflow-y: auto;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px var(--upload-shadow);
+    
+    &::placeholder {
+      color: var(--upload-text-tertiary);
+    }
+    
+    &:hover {
+      border-color: var(--upload-border-hover);
+    }
+    
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 4px rgba(225, 90, 70, 0.1);
+    }
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: var(--upload-scrollbar-track);
+      border-radius: 5px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: var(--upload-scrollbar-thumb);
+      border-radius: 5px;
+      border: 2px solid var(--upload-input-bg);
+      
+      &:hover {
+        background: rgba(225, 90, 70, 0.5);
+      }
+    }
+    
+    scrollbar-width: thin;
+    scrollbar-color: var(--upload-scrollbar-thumb) var(--upload-scrollbar-track);
+  }
+
+  &__create {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
+}
+
+
+// Card styling
+.bg-white,
+.rounded-lg.shadow-lg {
+  background: var(--upload-bg-card) !important;
+  border: 1px solid var(--upload-border);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 8px 24px var(--upload-shadow-hover) !important;
+  }
+}
+
+// Headers
+// h1, h2, h3, h4, h5, h6 {
+//   color: var(--upload-text-primary) !important;
+//   font-weight: 700;
+// }
+
+
+
+// Dark theme Ant Design overrides
+:root[data-theme="dark"] {
+    // Icon colors
+//     p, label, span {
+//   color: var(--upload-text-secondary) !important;
+// }
+
+  // Cards
+  .ant-card {
+    background: var(--upload-bg-card) !important;
+    border-color: var(--upload-border) !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--upload-shadow);
+    
+    .ant-card-head {
+      border-color: var(--upload-border) !important;
+      color: var(--upload-text-primary) !important;
+    }
+    
+    .ant-card-body {
+      color: var(--upload-text-primary) !important;
+    }
+  }
+
+  // Input & TextArea
+  .ant-input,
+  .ant-input-textarea textarea {
+    background: var(--upload-input-bg) !important;
+    border: 2px solid var(--upload-border) !important;
+    color: var(--upload-text-primary) !important;
+    border-radius: 8px;
+    
+    &::placeholder {
+      color: var(--upload-text-tertiary) !important;
+    }
+    
+    &:hover {
+      border-color: var(--upload-border-hover) !important;
+      background: lighten(#2a2a2a, 3%) !important;
+    }
+    
+    &:focus {
+      border-color: $color-primary !important;
+      background: var(--upload-input-bg) !important;
+      box-shadow: 0 0 0 4px rgba(225, 90, 70, 0.15) !important;
+    }
+  }
+
+  // Select
+  .ant-select {
+    .ant-select-selector {
+      background: var(--upload-input-bg) !important;
+      border: 2px solid var(--upload-border) !important;
+      border-radius: 8px;
+      color: var(--upload-text-primary) !important;
+      
+      &:hover {
+        border-color: var(--upload-border-hover) !important;
+      }
+    }
+    
+    &.ant-select-focused .ant-select-selector {
+      border-color: $color-primary !important;
+      box-shadow: 0 0 0 4px rgba(225, 90, 70, 0.15) !important;
+    }
+  }
+
+  .ant-select-dropdown {
+    background: var(--upload-bg-card) !important;
+    border: 1px solid var(--upload-border) !important;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px var(--upload-shadow);
+    
+    .ant-select-item {
+      color: var(--upload-text-primary) !important;
+      
+      &:hover {
+        background: var(--upload-overlay) !important;
+      }
+      
+      &.ant-select-item-option-selected {
+        background: rgba(225, 90, 70, 0.15) !important;
+        color: $color-primary !important;
+        font-weight: 600;
+      }
+    }
+  }
+
+  // Progress
+  .ant-progress-text {
+    color: var(--upload-text-primary) !important;
+  }
+  
+  .ant-progress-bg {
+    background: $color-primary !important;
+  }
+
+  // Upload
+  .ant-upload {
+    &.ant-upload-select {
+      border: 2px dashed var(--upload-border) !important;
+      background: var(--upload-overlay) !important;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        border-color: $color-primary !important;
+        background: rgba(225, 90, 70, 0.05) !important;
+      }
+    }
+  }
+
+  .ant-upload-list-picture-card {
+    .ant-upload-list-item {
+      border: 1px solid var(--upload-border) !important;
+      background: var(--upload-input-bg) !important;
+      border-radius: 8px;
+      
+      &:hover {
+        background: lighten(#2a2a2a, 3%) !important;
+      }
+    }
+  }
+
+  // Buttons
+  .ant-btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &.ant-btn-default {
+      background: var(--upload-input-bg) !important;
+      border: 2px solid var(--upload-border) !important;
+      color: var(--upload-text-primary) !important;
+      
+      &:hover:not(:disabled) {
+        border-color: $color-primary !important;
+        color: $color-primary !important;
+        background: rgba(225, 90, 70, 0.05) !important;
+        transform: translateY(-1px);
+      }
+    }
+
+    &.ant-btn-primary {
+      background: $color-primary !important;
+      border: none !important;
+      box-shadow: 0 2px 8px rgba(225, 90, 70, 0.25);
+      
+      &:hover:not(:disabled) {
+        background: darken($color-primary, 8%) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(225, 90, 70, 0.35);
+      }
+    }
+  }
+
+  // Border dashed areas
+  .border-dashed {
+    border-color: var(--upload-border) !important;
+    background: var(--upload-overlay);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      border-color: $color-primary !important;
+      background: rgba(225, 90, 70, 0.05);
+    }
+  }
+
+  // Tailwind overrides
+  .bg-gray-50 {
+    background: var(--upload-bg-primary) !important;
+  }
+
+  .bg-white {
+    background: var(--upload-bg-card) !important;
+  }
+
+  .border-gray-300 {
+    border-color: var(--upload-border) !important;
+  }
+
+  .text-gray-600 {
+    color: var(--upload-text-secondary) !important;
+  }
+
+  .text-gray-800 {
+    color: var(--upload-text-primary) !important;
+  }
+  
+  .text-gray-400 {
+    color: var(--upload-text-tertiary) !important;
+  }
+
+  // Status cards with vibrant colors
+  .bg-purple-50 {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(168, 85, 247, 0.08)) !important;
+    border-color: rgba(168, 85, 247, 0.4) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .bg-blue-50 {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.08)) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .bg-green-50 {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.08)) !important;
+    border-color: rgba(34, 197, 94, 0.4) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .bg-orange-50 {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.08)) !important;
+    border-color: rgba(249, 115, 22, 0.4) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .text-purple-800,
+  .text-purple-600,
+  .text-purple-700 {
+    color: rgba(168, 85, 247, 1) !important;
+    font-weight: 600;
+  }
+
+  .text-blue-800,
+  .text-blue-600,
+  .text-blue-700 {
+    color: rgba(59, 130, 246, 1) !important;
+    font-weight: 600;
+  }
+
+  .text-green-800,
+  .text-green-600,
+  .text-green-700 {
+    color: rgba(34, 197, 94, 1) !important;
+    font-weight: 600;
+  }
+
+  .text-orange-800,
+  .text-orange-600,
+  .text-orange-700 {
+    color: rgba(249, 115, 22, 1) !important;
+    font-weight: 600;
+  }
+
+  // Choice buttons (Step 1)
+  button.border-2 {
+    background: var(--upload-bg-card);
+    border-color: var(--upload-border) !important;
+    color: var(--upload-text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:hover {
+      border-color: $color-primary !important;
+      background: rgba(225, 90, 70, 0.05);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--upload-shadow-hover);
+    }
+    
+    &.border-blue-500 {
+      border-color: $color-primary !important;
+      background: rgba(225, 90, 70, 0.1);
+      box-shadow: 0 4px 16px rgba(225, 90, 70, 0.2);
+    }
+  }
+
+  // Shadows
+  .shadow-lg {
+    box-shadow: 0 10px 30px var(--upload-shadow-hover) !important;
+  }
+  
+  .shadow-md {
+    box-shadow: 0 4px 12px var(--upload-shadow) !important;
+  }
+}
+
+// Light theme specifics
+:root[data-theme="light"] {
+  .shadow-lg {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+  }
+  
+  .shadow-md {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+  }
+}
+
+// Smooth transitions
+* {
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+
+// Loading states
+.ant-spin-dot-item {
+  background: $color-primary !important;
+}

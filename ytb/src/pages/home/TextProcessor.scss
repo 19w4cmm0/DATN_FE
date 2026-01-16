@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+$font-family: "Inter", sans-serif;
+$color-one: #E15A46;
+$color-two: rgba(255, 255, 255, 0.56);
+$color-bg1: #232323;
+$color-bghover: rgba(255, 255, 255, 0.1);
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 10px;
+    text-align: center;
+}
+
+.check {
+    &__logo {
+        font-size: 18px;
+        line-height: 32px;
+        color: $color-one;
+    }
+
+    &__introduce {
+        margin-bottom: 20px;
+        color: $color-two;
+    }
+
+    &__mainwork {
+        background-color: $color-bg1;
+        box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        border-color: transparent;
+        position: relative;
+        display: flex;
+        -webkit-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 8px;
+        border: 1px solid var(--border--line);
+        border-radius: 8px;
+        min-height: 240px;
+        margin-top: 40px;
+        flex-direction: row;
+    }
+
+    &__textarea {
+        min-height: 188px;
+        max-height: 400px; // Giảm chiều cao tối đa để scroll xuất hiện sớm hơn
+        width: 100%;
+        padding: 8px;
+        resize: none;
+        border-width: 0;
+        outline: none;
+        background-color: transparent;
+        font-size: 16px;
+        line-height: 22px;
+        caret-color: #e15a46;
+        color: #fff;
+        overflow-y: auto; // Thay đổi từ hidden thành auto để hiện scroll khi cần
+        
+        // Custom scrollbar styles
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        &::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+            background: rgba(225, 90, 70, 0.6);
+            border-radius: 3px;
+            
+            &:hover {
+                background: rgba(225, 90, 70, 0.8);
+            }
+        }
+        
+        // Firefox scrollbar
+        scrollbar-width: thin;
+        scrollbar-color: rgba(225, 90, 70, 0.6) rgba(255, 255, 255, 0.1);
+    }
+
+    &__bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    &__controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex: 1;
+        margin-top: 10px;
+        button {
+            font-size: 13px;
+            line-height: 16px;
+            padding: 8px 16px;
+            color: #fff;
+            background: $color-one;
+            display: flex;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+
+            &:disabled {
+                background: rgba(225, 90, 70, 0.5);
+                cursor: not-allowed;
+            }
+
+            &:hover:not(:disabled) {
+                background: darken($color-one, 10%);
+            }
+        }
+    }
+
+    &__dismiss-button {
+        font-size: 13px;
+        line-height: 16px;
+        padding: 8px 16px;
+        color: $color-two;
+        background: transparent;
+        border: 1px solid rgba(225, 90, 70, 0.4);
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+
+        &:hover {
+            color: #fff;
+            border-color: $color-one;
+            background: rgba(225, 90, 70, 0.1);
+        }
+    }
+
+    // Inline language selector styles
+    &__language-select-inline {
+        .ant-select-selector {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(225, 90, 70, 0.4) !important;
+            color: #fff !important;
+            border-radius: 4px !important;
+            height: 36px !important; // Match button height
+            
+            &:hover {
+                border-color: $color-one !important;
+                background-color: rgba(255, 255, 255, 0.08) !important;
+            }
+            
+            &:focus {
+                border-color: $color-one !important;
+                box-shadow: 0 0 0 2px rgba(225, 90, 70, 0.2) !important;
+            }
+        }
+        
+        .ant-select-selection-item {
+            color: #fff !important;
+            line-height: 34px !important;
+        }
+        
+        .ant-select-arrow {
+            color: $color-two !important;
+        }
+    }
+
+    &__result {
+        text-align: start;
+        margin-top: 15px;
+        padding: 12px;
+        background-color: rgba(225, 90, 70, 0.1);
+        border-radius: 6px;
+        border-left: 3px solid $color-one;
+        max-height: 300px; // Giới hạn chiều cao
+        overflow-y: auto; // Thêm scroll khi cần
+        
+        // Custom scrollbar cho result
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        &::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+            background: rgba(225, 90, 70, 0.6);
+            border-radius: 3px;
+            
+            &:hover {
+                background: rgba(225, 90, 70, 0.8);
+            }
+        }
+        
+        // Firefox scrollbar
+        scrollbar-width: thin;
+        scrollbar-color: rgba(225, 90, 70, 0.6) rgba(255, 255, 255, 0.1);
+    }
+
+    &__result-header {
+        margin-bottom: 8px;
+    }
+
+    &__result-language {
+        font-size: 12px;
+        color: $color-one;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    &__result-text {
+        color: #fff;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    &__dismiss-button 
+    {
+        display: flex;
+        align-items: center;
+        cursor: pointer!important;
+        color: $color-two!important;
+        font-size: 13px!important;
+        background: transparent!important;
+        &:hover {
+        color: #fff!important;
+        }
+    }
+
+    &__loading {
+        color: $color-one;
+        font-size: 13px;
+        font-style: italic;
+    }
+
+    &__right {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__left {
+        width: 90%;
+        height: 100%;
+    }
+
+    &__button-bottom {
+        position: absolute;
+        bottom: 0px;
+        right: 0px;
+    }
+}
+
+.highlight {
+    background-color: #d4edda;
+    color: #155724;
+    font-weight: bold;
+}
+
+.button-right {
+    background-color: transparent;
+    border: none;
+    min-width: 38px;
+    height: 38px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    border: none;
+    cursor: pointer;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-radius: 4px;
+    color: $color-two;
+    font-size: 17px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+        background: $color-bghover;
+        color: #fff;
+    }
+}
+
+// Custom styles for Ant Design Select dropdown
+:global(.ant-select-dropdown) {
+    background-color: $color-bg1 !important;
+    border: 1px solid rgba(225, 90, 70, 0.3) !important;
+    
+    .ant-select-item {
+        background-color: $color-bg1 !important;
+        color: #fff !important;
+        
+        &:hover {
+            background-color: $color-bghover !important;
+        }
+        
+        &.ant-select-item-option-selected {
+            background-color: rgba(225, 90, 70, 0.2) !important;
+            color: $color-one !important;
+        }
+    }
+}

@@ -1,0 +1,338 @@
+.login {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    background-image: url(https://auth.services.adobe.com/img/canvas/Fotolia_228669299_XL.jpg);
+    background-size: cover;
+    height: 100vh;
+    width: 100vw;
+    align-items: center;
+    background-position: center;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+    }
+
+    &__form, &__logo {
+        position: relative;
+        z-index: 2;
+    }
+
+    &__form {
+        background: #fff;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        width: 610px;
+        padding: 40px 56px;
+        height: 530px;
+        margin-right: 300px;
+        margin-top: 20px;
+    }
+
+    &__logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        text-align: center;
+        color: #fff;
+        margin-right: 100px;
+        margin-top: 120px;
+        h1 {
+            font-size: 48px;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+        img {
+            width: 50px;
+            height: auto;
+            margin-right: 5px;
+        }
+    }
+    
+    &__title {
+        margin-bottom: 30px;
+        
+        h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        span {
+            margin-right: 5px;
+        }
+        
+        .login__create-account {
+            color: #1473e6;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+    
+    &__input {
+        label {
+            font-size: 13px;
+        }
+        
+        input {
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #909090; 
+            
+            &:focus {
+                border: #222;
+            }
+        }
+    }
+    
+    button {
+        display: block;
+        margin-left: auto;
+        border-radius: 20px;
+        padding: 4px 15px;
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        background: #1473e6;
+        cursor: pointer;
+        transition: background .13s ease-out, border-color .13s ease-out, color .13s ease-out, box-shadow .13s ease-out;
+        
+        &:hover {
+            background: #0D66D0;
+        }
+    }
+    
+    &__close {
+        color: #98A2B3;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 20px;
+        z-index: 1000;
+        cursor: pointer;
+        
+        &:hover {
+            color: #fff;
+        }
+    }
+    
+    &__google {
+        display: block;
+        margin-top: 15px;
+        color: #1473e6;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// ===== RESPONSIVE STYLES =====
+
+// Tablet landscape & small desktop (max-width: 1400px)
+@media (max-width: 1400px) {
+    .login {
+        &__form {
+            width: 550px;
+            margin-right: 150px;
+            padding: 35px 45px;
+        }
+        
+        &__logo {
+            margin-right: 50px;
+        }
+    }
+}
+
+// Tablet (max-width: 1024px)
+@media (max-width: 1024px) {
+    .login {
+        justify-content: center;
+        
+        &__form {
+            width: 500px;
+            margin-right: 0;
+            padding: 30px 40px;
+            height: auto;
+            min-height: 480px;
+        }
+        
+        &__logo {
+            display: none;
+        }
+    }
+}
+
+// Mobile landscape (max-width: 768px)
+@media (max-width: 768px) {
+    .login {
+        padding: 20px;
+        
+        &__form {
+            width: 100%;
+            max-width: 450px;
+            padding: 25px 30px;
+            margin-top: 0;
+        }
+        
+        &__title {
+            margin-bottom: 20px;
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            span {
+                font-size: 14px;
+            }
+        }
+        
+        &__google {
+            font-size: 14px;
+            margin-top: 12px;
+        }
+        
+        &__close {
+            top: 15px;
+            right: 15px;
+            font-size: 18px;
+        }
+    }
+}
+
+// Mobile portrait (max-width: 480px)
+@media (max-width: 480px) {
+    .login {
+        padding: 15px;
+        height: auto;
+        min-height: 100vh;
+        align-items: flex-start;
+        padding-top: 50px;
+        
+        &__form {
+            width: 100%;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        &__title {
+            margin-bottom: 15px;
+            
+            h2 {
+                font-size: 18px;
+                margin-bottom: 8px;
+            }
+            
+            span {
+                font-size: 13px;
+                display: block;
+                margin-bottom: 5px;
+            }
+        }
+        
+        &__input {
+            label {
+                font-size: 12px;
+            }
+            
+            .ant-form-item {
+                margin-bottom: 16px;
+            }
+        }
+        
+        button {
+            width: 100%;
+            margin-left: 0;
+            padding: 8px 20px;
+            font-size: 15px;
+        }
+        
+        &__google {
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #1473e6;
+            border-radius: 4px;
+            
+            &:hover {
+                background: #f0f7ff;
+                text-decoration: none;
+            }
+        }
+        
+        &__close {
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}
+
+// Extra small mobile (max-width: 375px)
+@media (max-width: 375px) {
+    .login {
+        padding: 10px;
+        padding-top: 40px;
+        
+        &__form {
+            padding: 15px;
+        }
+        
+        &__title {
+            h2 {
+                font-size: 16px;
+            }
+            
+            span {
+                font-size: 12px;
+            }
+        }
+        
+        &__google {
+            font-size: 12px;
+        }
+    }
+}
+
+// Landscape orientation for mobile devices
+@media (max-height: 600px) and (orientation: landscape) {
+    .login {
+        height: auto;
+        min-height: 100vh;
+        padding: 20px;
+        
+        &__form {
+            margin-top: 0;
+            height: auto;
+            max-height: none;
+        }
+        
+        &__logo {
+            display: none;
+        }
+    }
+}

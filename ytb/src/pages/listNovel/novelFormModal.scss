@@ -1,0 +1,346 @@
+// NovelModal.scss
+
+// Light theme
+:root[data-theme="light"] {
+  .novel-modal {
+    .ant-modal-content {
+      background: #ffffff;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    }
+    
+    .ant-modal-header {
+      background: #ffffff;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .ant-modal-title {
+      color: rgba(0, 0, 0, 0.88);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .ant-modal-close {
+      color: rgba(0, 0, 0, 0.45);
+      
+      &:hover {
+        color: rgba(0, 0, 0, 0.88);
+        background: #f5f5f5;
+      }
+    }
+    
+    .ant-form-item-label > label {
+      color: rgba(0, 0, 0, 0.88);
+      font-weight: 500;
+    }
+    
+    .ant-input,
+    .ant-input-textarea textarea {
+      background: #ffffff;
+      border-color: #d9d9d9;
+      color: rgba(0, 0, 0, 0.88);
+      
+      &:hover {
+        border-color: #E15A46;
+      }
+      
+      &:focus {
+        border-color: #E15A46;
+        box-shadow: 0 0 0 2px rgba(225, 90, 70, 0.1);
+      }
+      
+      &::placeholder {
+        color: rgba(0, 0, 0, 0.45);
+      }
+    }
+    
+    .ant-upload-list-item {
+      background: #fafafa;
+      border-color: #d9d9d9;
+    }
+  }
+}
+
+// Dark theme
+:root[data-theme="dark"] {
+  .novel-modal {
+    .ant-modal-mask {
+      background: rgba(0, 0, 0, 0.7);
+    }
+    
+    .ant-modal-content {
+      background: #1a1a1a;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+      border: 1px solid #2a2a2a;
+    }
+    
+    .ant-modal-header {
+      background: #1a1a1a;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 20px 24px;
+    }
+    
+    .ant-modal-title {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .ant-modal-close {
+      color: rgba(255, 255, 255, 0.45);
+      
+      &:hover {
+        color: rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.08);
+      }
+    }
+    
+    .ant-modal-body {
+      background: #1a1a1a;
+      padding: 24px;
+    }
+    
+    // Form styling
+    .ant-form-item-label > label {
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 500;
+      font-size: 14px;
+    }
+    
+    .ant-form-item-extra {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 12px;
+    }
+    .ant-upload-list-item-name {
+      color: #ffffff;
+    }
+    
+    // Input styling
+    .ant-input,
+    .ant-input-textarea textarea {
+      background: #242424;
+      border-color: #2a2a2a;
+      color: rgba(255, 255, 255, 0.95);
+      
+      &:hover {
+        border-color: #E15A46;
+        background: #2a2a2a;
+      }
+      
+      &:focus {
+        border-color: #E15A46;
+        background: #2a2a2a;
+        box-shadow: 0 0 0 2px rgba(225, 90, 70, 0.2);
+      }
+      
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+      
+      &:disabled {
+        background: #1a1a1a;
+        border-color: #2a2a2a;
+        color: rgba(255, 255, 255, 0.25);
+        cursor: not-allowed;
+      }
+    }
+    
+    // Upload styling
+    .ant-upload-wrapper {
+      .ant-btn {
+        background: #242424;
+        border-color: #2a2a2a;
+        color: rgba(255, 255, 255, 0.85);
+        
+        &:hover:not(:disabled) {
+          border-color: #E15A46;
+          color: #E15A46;
+          background: #2a2a2a;
+        }
+      }
+      
+      .ant-upload-list {
+        .ant-upload-list-item {
+          background: #242424;
+          border-color: #2a2a2a;
+          
+          &:hover {
+            background: #2a2a2a;
+          }
+          
+          .ant-upload-list-item-info {
+            .ant-upload-list-item-name {
+              color: rgba(255, 255, 255, 0.85);
+            }
+          }
+          
+          .ant-upload-list-item-actions {
+            .anticon {
+              color: rgba(255, 255, 255, 0.65);
+              
+              &:hover {
+                color: #E15A46;
+              }
+            }
+          }
+        }
+        
+        .ant-upload-list-item-thumbnail {
+          opacity: 0.9;
+        }
+      }
+      
+      .ant-upload-select {
+        border-color: #2a2a2a;
+        background: #242424;
+        
+        &:hover {
+          border-color: #E15A46;
+        }
+      }
+    }
+    
+    // Button styling
+    .ant-btn-default {
+      background: #242424;
+      border-color: #2a2a2a;
+      color: rgba(255, 255, 255, 0.85);
+      
+      &:hover:not(:disabled) {
+        border-color: #E15A46;
+        color: #E15A46;
+        background: #2a2a2a;
+      }
+    }
+    
+    .ant-btn-primary {
+      background: #E15A46;
+      border-color: #E15A46;
+      color: #ffffff;
+      box-shadow: 0 2px 0 rgba(225, 90, 70, 0.15);
+      
+      &:hover:not(:disabled) {
+        background: #c94a37;
+        border-color: #c94a37;
+        box-shadow: 0 2px 8px rgba(225, 90, 70, 0.3);
+      }
+      
+      &:active {
+        background: #b13d2e;
+        border-color: #b13d2e;
+      }
+    }
+    
+    // Loading state
+    .ant-btn-loading {
+      .ant-btn-loading-icon {
+        color: rgba(255, 255, 255, 0.65);
+      }
+    }
+    
+    // Form validation
+    .ant-form-item-has-error {
+      .ant-input,
+      .ant-input-textarea textarea {
+        border-color: #ff4d4f;
+        
+        &:focus {
+          border-color: #ff4d4f;
+          box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+        }
+      }
+      
+      .ant-form-item-explain-error {
+        color: #ff7875;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+// Common styles for both themes
+.novel-modal {
+  .ant-modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .ant-modal-header {
+    border-radius: 12px 12px 0 0;
+  }
+  
+  .ant-form-item {
+    margin-bottom: 20px;
+  }
+  
+  .ant-form-item-label {
+    padding-bottom: 6px;
+  }
+  
+  .ant-input,
+  .ant-input-textarea textarea {
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    
+    &:focus {
+      outline: none;
+    }
+  }
+  
+  .ant-input-textarea textarea {
+    resize: vertical;
+  }
+  
+  .ant-upload-list-picture {
+    .ant-upload-list-item {
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 8px;
+    }
+  }
+  
+  .ant-btn {
+    border-radius: 6px;
+    height: 36px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+  
+  // Responsive
+  @media (max-width: 768px) {
+    .ant-modal {
+      max-width: calc(100vw - 32px);
+      margin: 16px auto;
+    }
+    
+    .ant-modal-body {
+      padding: 16px;
+    }
+    
+    .ant-modal-header {
+      padding: 16px;
+    }
+  }
+}
+
+// Animation
+.novel-modal {
+  .ant-modal-content {
+    animation: modalSlideUp 0.3s ease-out;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
